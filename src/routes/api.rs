@@ -1,0 +1,38 @@
+use laravel::prelude::*;
+use serde_json::json;
+
+use crate::http::handlers::api_chat;
+use crate::http::handlers::api_chat_post;
+use crate::http::handlers::api_update;
+use crate::http::handlers::api_db_delete;
+use crate::http::handlers::api_db_insert;
+use crate::http::handlers::api_user_register;
+use crate::http::handlers::api_user_login;
+use crate::http::handlers::api_verify_email;
+use crate::http::handlers::api_verify_finish;
+use crate::http::handlers::api_send_code;
+use crate::http::handlers::api_task_item;
+use crate::http::handlers::api_project_add;
+use crate::http::handlers::api_project_list;
+
+pub fn routes(route: &mut Router) {
+    route.get("/version", async || Json(json!({ "laravel": laravel::VERSION })));
+    route.post("/chat_add", api_chat::add);
+    route.post("/chat_list", api_chat::list);
+    route.post("/chat_post_add", api_chat_post::add);
+    route.post("/chat_post_list", api_chat_post::list);
+    route.post("/update", api_update::invoke);
+    route.post("/db_delete", api_db_delete::invoke);
+    route.post("/db_insert", api_db_insert::invoke);
+    route.post("/user_register", api_user_register::register);
+    route.post("/user_login", api_user_login::invoke);
+    route.post("/send_code", api_send_code::invoke);
+    route.post("/verify_email", api_verify_email::invoke);
+    route.post("/verify_finish", api_verify_finish::invoke);
+    route.post("/task_item_list", api_task_item::list);
+    route.post("/task_item_add", api_task_item::add);
+    route.post("/task_item_update", api_task_item::update);
+    route.post("/task_item_delete", api_task_item::delete);
+    route.post("/project_add", api_project_add::invoke);
+    route.post("/project_list", api_project_list::invoke);
+}
