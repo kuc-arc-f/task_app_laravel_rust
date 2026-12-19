@@ -17,6 +17,10 @@ pub struct NewPost {
 pub struct ListPost {
     chat_post_id: i64,
 }
+#[laravel::input]
+pub struct DeletePost {
+    id: i64,
+}
 
 #[derive(Debug, Serialize, Deserialize)]
 struct ResPost {
@@ -44,7 +48,20 @@ pub async fn add(request: Request) -> laravel::Result<std::string::String> {
     json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
     return Ok(json_response.to_string());
 }
+pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
+    let ret = "api_test".to_string();
+    let req: DeletePost = request.parse()?;
+    println!("id={:?}", req.id);
+    let mut json_response = json!({ "ret": -1 , "message": "".to_string() , "data": "".to_string() });
+    db::query!(r#"DELETE FROM threads 
+    WHERE
+    id = {req.id}"#)
+        .delete()
+        .await?;
 
+    json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
+    return Ok(json_response.to_string());
+}
 pub async fn list(request: Request) -> laravel::Result<std::string::String> {
     let ret = "api_test".to_string();
     let req: ListPost = request.parse()?;

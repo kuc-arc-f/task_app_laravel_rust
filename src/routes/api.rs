@@ -25,6 +25,7 @@ pub fn routes(route: &mut Router) {
     route.post("/chat_post_delete", api_chat_post::delete);
     route.post("/chat_thread_add", api_chat_thread::add);
     route.post("/chat_thread_list", api_chat_thread::list);
+    route.post("/chat_thread_delete", api_chat_thread::delete);
     route.post("/update", api_update::invoke);
     route.post("/db_delete", api_db_delete::invoke);
     route.post("/db_insert", api_db_insert::invoke);

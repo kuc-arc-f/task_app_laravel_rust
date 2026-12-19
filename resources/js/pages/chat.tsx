@@ -413,7 +413,20 @@ export default function Page() {
     if (!selectedPost) return;
     console.log("#handleDeleteReply=" + replyId);
     console.log("#selectedPostId=" + selectedPostId);
-    await threadDelete({data: {id: replyId}})
+    try{
+      const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_thread_delete", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({id: replyId})
+      });
+      if (!response.ok) {
+        throw new Error(`HTTPエラー! ステータス: ${response.status}`);
+      }
+      const result = await response.json();
+      console.log('成功:', result);         
+    }catch(e){console.log(e)}    
     await setThreadData(selectedPostId)
     triggerToast('返信を削除しました');
   };
