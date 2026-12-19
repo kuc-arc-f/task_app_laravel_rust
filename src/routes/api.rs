@@ -3,6 +3,7 @@ use serde_json::json;
 
 use crate::http::handlers::api_chat;
 use crate::http::handlers::api_chat_post;
+use crate::http::handlers::api_chat_thread;
 use crate::http::handlers::api_update;
 use crate::http::handlers::api_db_delete;
 use crate::http::handlers::api_db_insert;
@@ -21,6 +22,9 @@ pub fn routes(route: &mut Router) {
     route.post("/chat_list", api_chat::list);
     route.post("/chat_post_add", api_chat_post::add);
     route.post("/chat_post_list", api_chat_post::list);
+    route.post("/chat_post_delete", api_chat_post::delete);
+    route.post("/chat_thread_add", api_chat_thread::add);
+    route.post("/chat_thread_list", api_chat_thread::list);
     route.post("/update", api_update::invoke);
     route.post("/db_delete", api_db_delete::invoke);
     route.post("/db_insert", api_db_insert::invoke);

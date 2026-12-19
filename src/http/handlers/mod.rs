@@ -9,6 +9,7 @@ pub mod task_item;
 pub mod mail_verify;
 pub mod api_chat;
 pub mod api_chat_post;
+pub mod api_chat_thread;
 pub mod api_update;
 pub mod api_db_insert;
 pub mod api_db_delete;

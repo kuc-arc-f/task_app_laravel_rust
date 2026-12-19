@@ -16,6 +16,10 @@ pub struct NewPost {
 pub struct ListPost {
     chat_id: i64,
 }
+#[laravel::input]
+pub struct DeletePost {
+    chat_post_id: i64,
+}
 
 #[derive(Debug, Serialize, Deserialize)]
 struct ResPost {
@@ -44,6 +48,21 @@ pub async fn add(request: Request) -> laravel::Result<std::string::String> {
     return Ok(json_response.to_string());
 }
 
+pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
+    let ret = "api_test".to_string();
+    let req: DeletePost = request.parse()?;
+    println!("chat_post_id: {:?}", req.chat_post_id);
+    let mut json_response = json!({ "ret": -1 , "message": "".to_string() , "data": "".to_string() });
+    db::query!(r#"DELETE FROM chat_post 
+    WHERE id = {req.chat_post_id}
+    "#)
+        .delete()
+        .await?;
+
+    json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
+    return Ok(json_response.to_string());
+}
+
 pub async fn list(request: Request) -> laravel::Result<std::string::String> {
     let ret = "api_test".to_string();
     let req: ListPost = request.parse()?;
@@ -66,18 +85,6 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
     "#)
         .select_result_sets()
         .await?;
-/*
-  const sql = `SELECT chat_post.id
-  , chat_post.chat_id
-  ,chat_post.user_id
-  ,chat_post.title
-  ,chat_post.body
-  ,TO_CHAR(chat_post.created_at, 'YYYY-MM-DD') AS created_date
-  ,users.name
-  FROM chat_post
-  LEFT OUTER JOIN users ON
-  (users.id = chat_post.user_id)
-*/
     #[derive(Debug, Serialize, Deserialize)]
     struct OutPost {
         id: i64,

@@ -24,7 +24,6 @@ import {
   STORAGE_KEYS,
 } from '../components/chat/constants';
 import { formatDateTime, formatTodayDate } from '../components/chat/format';
-//import { threadFetch, threadCreate , threadDelete } from '../utils/threads'
 import LibChatPost from "../components/chat/LibChatPost"
 let chatId = 0;
 let userId = 0;
@@ -121,17 +120,36 @@ export default function Page() {
     console.log('選択された値:', e.target.value);
   };
 
-    const setThreadData = async function (post_id) {
+  const setThreadData = async function (post_id) {
     try{
-      const item = await threadFetch({ data: {chatPostId: post_id} });
+      //const item = await threadFetch({ data: {chatPostId: post_id} });
+      const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_thread_list", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({chat_post_id: post_id})
+      });
+      if (!response.ok) {
+        throw new Error(`HTTPエラー! ステータス: ${response.status}`);
+      }
+      const result = await response.json();
+      console.log('成功:', result);
+      if(result.ret < 0){
+        console.log("ret=", result.ret)
+        return;
+      }      
+      const json1 = JSON.parse(result.data)
+      console.log(json1)
+      const item = [];
       const target = [];
-      item.forEach((element, index) => {
+      json1.forEach((element, index) => {
         let row = {
           id: element.id,
-          postId: element.chatPostId,
+          postId: element.chat_post_id,
           author: element.name,
           content: element.body,
-          createdAt: element.createdAt,
+          createdAt: element.created_date,
         }
         target.push(row)
       })
@@ -342,18 +360,26 @@ export default function Page() {
     const trimmed = replyContent.trim();
     if (!trimmed) return;
     const newReply: ReplyItem = {
-      chatId: chatId,
-      userId: userId, 
-      chatPostId: selectedPost.id,
-      //author: settings.currentUser.trim() || 'User21',
+      chat_id: chatId,
+      user_id: userId, 
+      chat_post_id: selectedPost.id,
       body: trimmed,
-      title: "",
-      createdAt: formatDateTime(),
     };
     try{
-      const resp = await threadCreate({ data: newReply })
+      const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_thread_add", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(newReply)
+      });
+      if (!response.ok) {
+        throw new Error(`HTTPエラー! ステータス: ${response.status}`);
+      }
+      const result = await response.json();
+      console.log('成功:', result);         
       await setThreadData(selectedPostId)
-      console.log(resp);
+      //console.log(resp);
     }catch(e){ console.log(e) } 
 
     setReplyContent('');
@@ -364,7 +390,20 @@ export default function Page() {
     e.stopPropagation();
     const isOk = confirm("delete ok ?");
     if (isOk === false) { return; }
-    await deletePost({data: {id: postId}})
+    try{
+      const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_post_delete", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({chat_post_id: postId})
+      });
+      if (!response.ok) {
+        throw new Error(`HTTPエラー! ステータス: ${response.status}`);
+      }
+      const result = await response.json();
+      console.log('成功:', result);         
+    }catch(e){console.log(e)}
     await fetchChatPost();
     triggerToast(`投稿 (ID: ${postId}) を削除しました`);
   };
