@@ -26,7 +26,7 @@ Laravel Rust , Task App example
 
 
 ***
-* .ev
+* .env
 
 * DATABASE_URL set
 
@@ -40,6 +40,8 @@ DATABASE_URL=postgres://root:admin@localhost:5432/mydb
 laravel migrate
 laravel dev
 ```
+
 ***
 ### blog
 
+https://zenn.dev/knaka0209/scraps/866006fe3cffa7
