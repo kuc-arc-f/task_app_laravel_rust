@@ -10,6 +10,7 @@ use std::error::Error;
 
 #[laravel::input]
 pub struct NewPost {
+    name: String,
     email: String,
     password: String,
 }
@@ -42,6 +43,7 @@ fn valid_email(e: &str) -> bool {
 pub async fn register(request: Request) -> laravel::Result<std::string::String> {
     let ret = "api_test".to_string();
     let req: NewPost = request.parse()?;
+    println!("name: {:?}", req.name);
     println!("email: {:?}, password: {:?}", req.email, req.password);
     let mut json_response = json!({ "ret": -1 , "message": "".to_string() , "data": "".to_string() });
 
@@ -76,12 +78,12 @@ pub async fn register(request: Request) -> laravel::Result<std::string::String> 
     // get-hash
     let phc = hash_password(&password).expect("error , hash_password");
     println!("phc: {}", phc);
-    db::query!("INSERT INTO users (name , email, password_hash) VALUES ('', {email} , {phc})")
+    db::query!(r#"INSERT INTO users 
+    (name , email, password_hash) 
+    VALUES ({req.name}, {email} , {phc})"#)
         .insert()
         .await?;
 
-    //let mut itemsPosts: Vec<ResPost> = Vec::new();    
-    //let json = serde_json::to_string(&itemsPosts)?;
     json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
     return Ok(json_response.to_string());
 }

@@ -108,8 +108,8 @@ export default function Page() {
 
   useEffect(() => {
     LibAuth.isValidLogin();
-    //userId = LibAuth.getCookieValue(Config.COOKIE_KEY_UID)
-    //console.log("userId=", userId)
+    userId = LibAuth.getCookieValue(Config.COOKIE_AUTH_1_KEY)
+    console.log("userId=", userId)
   }, []);
     
   const postMenuhandleChange = async (e) => {
@@ -122,7 +122,6 @@ export default function Page() {
 
   const setThreadData = async function (post_id) {
     try{
-      //const item = await threadFetch({ data: {chatPostId: post_id} });
       const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_thread_list", {
         method: 'POST',
         headers: {

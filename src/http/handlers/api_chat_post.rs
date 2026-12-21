@@ -90,6 +90,7 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
         id: i64,
         chat_id: i64,
         user_id: i64,
+        name: String,
         body: String,
         created_date: String,
     }    
@@ -105,12 +106,14 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
         chat_id = row.try_get("chat_id").unwrap();
         user_id = row.try_get("user_id").unwrap();
         body = row.try_get("body").unwrap();
+        name_str = row.try_get("name").unwrap();
         created_date = row.try_get("created_date").unwrap();
         println!("id={}", id_num);
         let postRow = OutPost {
             id: id_num,
             chat_id: chat_id,
             user_id: user_id,
+            name: name_str.to_string(),
             body: body.to_string(),
             created_date: created_date.to_string(),
         };
