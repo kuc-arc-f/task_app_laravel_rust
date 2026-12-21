@@ -1,10 +1,10 @@
-use anyhow::{ensure, Context, Result};
+//use anyhow::{ensure, Context, Result};
 use laravel::prelude::*;
 use laravel::db;
 
 use serde_json::json;
 use serde::{Deserialize, Serialize};
-use std::error::Error;
+//use std::error::Error;
 
 #[laravel::input]
 pub struct NewPost {
@@ -22,19 +22,8 @@ pub struct DeletePost {
     id: i64,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
-struct ResPost {
-    id: i64,
-    title: String,
-    content: String,
-}
-
-fn valid_email(e: &str) -> bool {
-    e.len() <= 254 && e.contains('@') && !e.starts_with('@') && !e.ends_with('@') && !e.contains(' ')
-}
-
 pub async fn add(request: Request) -> laravel::Result<std::string::String> {
-    let ret = "api_test".to_string();
+    //let ret = "api_test".to_string();
     let req: NewPost = request.parse()?;
     println!("body: {:?}", req.body);
     println!("chat_post_id: {:?}", req.chat_post_id);
@@ -49,7 +38,7 @@ pub async fn add(request: Request) -> laravel::Result<std::string::String> {
     return Ok(json_response.to_string());
 }
 pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
-    let ret = "api_test".to_string();
+    //let ret = "api_test".to_string();
     let req: DeletePost = request.parse()?;
     println!("id={:?}", req.id);
     let mut json_response = json!({ "ret": -1 , "message": "".to_string() , "data": "".to_string() });
@@ -63,7 +52,7 @@ pub async fn delete(request: Request) -> laravel::Result<std::string::String> {
     return Ok(json_response.to_string());
 }
 pub async fn list(request: Request) -> laravel::Result<std::string::String> {
-    let ret = "api_test".to_string();
+    //let ret = "api_test".to_string();
     let req: ListPost = request.parse()?;
     println!("chat_post_id: {:?}", req.chat_post_id);    
 
@@ -97,12 +86,12 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
         body: String,
         created_date: String,
     }    
-    let mut id_num = 0;
-    let mut chat_id = 0;
-    let mut user_id = 0;
-    let mut name_str = String::new();
-    let mut created_date = String::new();
-    let mut body = String::new();
+    let mut id_num: i64;
+    let mut chat_id: i64;
+    let mut user_id: i64;
+    let mut name_str: String;
+    let mut created_date:String;
+    let mut body: String;
     let mut items_posts: Vec<OutPost> = Vec::new();
     for row in &items[0].rows {
         id_num = row.try_get("id").unwrap();
@@ -112,7 +101,7 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
         body = row.try_get("body").unwrap();
         created_date = row.try_get("created_date").unwrap();
         println!("id={}", id_num);
-        let postRow = OutPost {
+        let post_row = OutPost {
             id: id_num,
             chat_id: chat_id,
             user_id: user_id,
@@ -120,7 +109,7 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
             body: body.to_string(),
             created_date: created_date.to_string(),
         };
-        items_posts.push(postRow);
+        items_posts.push(post_row);
     }
     let out_data = serde_json::to_string(&items_posts)?;
     json_response = json!({ "ret": 1 , "message": "".to_string() , "data": out_data.to_string() });

@@ -1,24 +1,18 @@
-use anyhow::{ensure, Context, Result};
+//use anyhow::{ensure, Context, Result};
 use laravel::prelude::*;
 use laravel::db;
 
-use argon2::{Argon2, PasswordHasher, PasswordVerifier};
-use argon2::password_hash::{SaltString, PasswordHash, rand_core::OsRng};
+use argon2::{Argon2, PasswordHasher};
+use argon2::password_hash::{SaltString, rand_core::OsRng};
 use serde_json::json;
-use serde::{Deserialize, Serialize};
-use std::error::Error;
+//use serde::{Deserialize, Serialize};
+//use std::error::Error;
 
 #[laravel::input]
 pub struct NewPost {
     name: String,
     email: String,
     password: String,
-}
-#[derive(Debug, Serialize, Deserialize)]
-struct ResPost {
-    id: i64,
-    title: String,
-    content: String,
 }
 
 /// パスワードをハッシュ化して PHC 文字列を返す（DB にこの文字列を保存）
@@ -41,7 +35,7 @@ fn valid_email(e: &str) -> bool {
     e.len() <= 254 && e.contains('@') && !e.starts_with('@') && !e.ends_with('@') && !e.contains(' ')
 }
 pub async fn register(request: Request) -> laravel::Result<std::string::String> {
-    let ret = "api_test".to_string();
+    //let ret = "api_test".to_string();
     let req: NewPost = request.parse()?;
     println!("name: {:?}", req.name);
     println!("email: {:?}, password: {:?}", req.email, req.password);
@@ -62,11 +56,11 @@ pub async fn register(request: Request) -> laravel::Result<std::string::String> 
     let users = db::query!("SELECT id, email_verified FROM users WHERE email = {email}")
         .select_result_sets()
         .await?;
-    let mut id_num = 0;
+    //let mut id_num = 0;
     let mut count_num = 0;
     for row in &users[0].rows {
-        id_num = row.try_get("id").unwrap();
-        println!("id={}", id_num);
+        //id_num = row.try_get("id").unwrap();
+        //println!("id={}", id_num);
         count_num += 1;
     }
     println!("count_num={}", count_num);    
