@@ -75,7 +75,7 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
   ,threads.user_id
   ,threads.title
   ,threads.body
-  ,TO_CHAR(threads.created_at, 'YYYY-MM-DD') AS created_date
+  ,TO_CHAR(threads.created_at, 'YYYY-MM-DD HH24:MI') AS created_date
   ,users.name
   FROM threads
   INNER JOIN chat_post ON
