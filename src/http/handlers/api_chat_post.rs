@@ -74,7 +74,7 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
   ,chat_post.user_id
   ,chat_post.title
   ,chat_post.body
-  ,TO_CHAR(chat_post.created_at, 'YYYY-MM-DD') AS created_date
+  ,TO_CHAR(chat_post.created_at, 'YYYY-MM-DD HH24:MI') AS created_date
   ,users.name
   FROM chat_post
   LEFT OUTER JOIN users ON
