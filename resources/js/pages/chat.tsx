@@ -450,9 +450,23 @@ export default function Page() {
     const target = {
       id: selectedPost.id,
       body: trimmed,
-      title: "",
+      //title: "",
     };
-    await updatePost({data: target })
+    try{
+      console.log(target);
+      const response = await fetch(Config.EXTERNAL_API_URL + "/api/chat_post_update", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(target)
+      });
+      if (!response.ok) {
+        throw new Error(`HTTPエラー! ステータス: ${response.status}`);
+      }
+      const result = await response.json();
+      console.log('成功:', result);     
+    }catch(e){ console.log(e) }
     setPosts((prev) =>
       prev.map((post) =>
         post.id === selectedPost.id ? { ...post, content: trimmed } : post

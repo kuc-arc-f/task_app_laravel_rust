@@ -20,6 +20,11 @@ pub struct ListPost {
 pub struct DeletePost {
     chat_post_id: i64,
 }
+#[laravel::input]
+pub struct UpdatePost {
+    id: i64,
+    body: String,
+}
 
 #[derive(Debug, Serialize, Deserialize)]
 struct ResPost {
@@ -121,5 +126,21 @@ pub async fn list(request: Request) -> laravel::Result<std::string::String> {
     }
     let out_data = serde_json::to_string(&items_posts)?;
     json_response = json!({ "ret": 1 , "message": "".to_string() , "data": out_data.to_string() });
+    return Ok(json_response.to_string());
+}
+
+pub async fn update(request: Request) -> laravel::Result<std::string::String> {
+    let ret = "api_test".to_string();
+    let req: UpdatePost = request.parse()?;
+    println!("id: {:?}", req.id);
+    println!("body: {:?}", req.body);
+    let mut json_response = json!({ "ret": -1 , "message": "".to_string() , "data": "".to_string() });
+    
+    db::query!(r#"UPDATE chat_post 
+    SET body={req.body} WHERE id = {req.id}"#)
+        .update()
+        .await?;
+
+    json_response = json!({ "ret": 1 , "message": "".to_string() , "data": String::new() });
     return Ok(json_response.to_string());
 }

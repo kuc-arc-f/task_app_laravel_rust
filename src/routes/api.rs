@@ -23,6 +23,7 @@ pub fn routes(route: &mut Router) {
     route.post("/chat_post_add", api_chat_post::add);
     route.post("/chat_post_list", api_chat_post::list);
     route.post("/chat_post_delete", api_chat_post::delete);
+    route.post("/chat_post_update", api_chat_post::update);
     route.post("/chat_thread_add", api_chat_thread::add);
     route.post("/chat_thread_list", api_chat_thread::list);
     route.post("/chat_thread_delete", api_chat_thread::delete);
