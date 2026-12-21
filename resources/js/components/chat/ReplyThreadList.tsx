@@ -41,7 +41,7 @@ export default function ReplyThreadList({
               className="bg-white border border-slate-400 p-3 space-y-1.5"
             >
               <div className="flex items-center justify-between text-xs text-slate-500 tabular-nums">
-                <span className="font-bold text-slate-800">{reply.author}</span>
+                <span className="font-bold text-slate-800">{reply.name}</span>
                 <div className="flex items-center gap-2">
                   <span>{reply.createdAt}</span>
                   <button

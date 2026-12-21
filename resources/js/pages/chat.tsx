@@ -146,7 +146,7 @@ export default function Page() {
         let row = {
           id: element.id,
           postId: element.chat_post_id,
-          author: element.name,
+          name: element.name,
           content: element.body,
           createdAt: element.created_date,
         }
@@ -841,7 +841,7 @@ export default function Page() {
                       {/* Header metadata above the white post text box */}
                       <div className="flex items-center justify-between text-xs text-slate-700 tabular-nums">
                         <span className="font-semibold text-slate-900">
-                          {selectedPost.author} · {selectedPost.createdAt} , ID:{' '}
+                          {selectedPost.name} · {selectedPost.createdAt} , ID:{' '}
                           {selectedPost.id}
                         </span>
                         <button
